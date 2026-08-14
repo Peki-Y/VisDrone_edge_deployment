@@ -1,0 +1,34 @@
+﻿Microsoft (R) COFF/PE Dumper Version 14.44.35228.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file D:\yxp\Rhino_bird\YOLO-Master_Windows_Acceptance_20260813\edge\cpp\build-windows-vs2022\Release\yolo_edge.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Image has the following dependencies:
+
+    onnxruntime.dll
+    opencv_imgcodecs4.dll
+    opencv_imgproc4.dll
+    opencv_core4.dll
+    MSVCP140.dll
+    VCRUNTIME140.dll
+    VCRUNTIME140_1.dll
+    api-ms-win-crt-runtime-l1-1-0.dll
+    api-ms-win-crt-stdio-l1-1-0.dll
+    api-ms-win-crt-convert-l1-1-0.dll
+    api-ms-win-crt-math-l1-1-0.dll
+    api-ms-win-crt-string-l1-1-0.dll
+    api-ms-win-crt-heap-l1-1-0.dll
+    api-ms-win-crt-locale-l1-1-0.dll
+    KERNEL32.dll
+
+  Summary
+
+        1000 .data
+        1000 .pdata
+        4000 .rdata
+        1000 .reloc
+        1000 .rsrc
+        A000 .text

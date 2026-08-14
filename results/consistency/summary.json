@@ -1,0 +1,23 @@
+{
+  "pytorch": {
+    "mAP50-95": 0.18908426980164544,
+    "delta_vs_pytorch": 0.0,
+    "within_target_0.5pct": true,
+    "latency_ms": 20.369209227880614,
+    "fps": 49.09370750786129
+  },
+  "onnx": {
+    "mAP50-95": 0.18911335904428522,
+    "delta_vs_pytorch": 2.90892426397793e-05,
+    "within_target_0.5pct": true,
+    "latency_ms": 74.38623659496164,
+    "fps": 13.443347126768508
+  },
+  "mnn": {
+    "mAP50-95": 0.18911229124844045,
+    "delta_vs_pytorch": 2.8021446795006844e-05,
+    "within_target_0.5pct": true,
+    "latency_ms": 130.8047656642433,
+    "fps": 7.644981395913769
+  }
+}

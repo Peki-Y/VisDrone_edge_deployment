@@ -1,0 +1,9 @@
+﻿
+
+Algorithm : SHA256
+Hash      : 528034F11CC3DD649F7B6FB36ACF0713440F53B6E19975C4AC63EA0AEB6FB36B
+Path      : D:\yxp\Rhino_bird\YOLO-Master_Windows_Acceptance_20260813\edge\cpp\build-wind
+            ows-vs2022\Release\yolo_edge.exe
+
+
+

@@ -1,0 +1,32 @@
+﻿{
+    "Platform":  "Windows x64",
+    "Language":  "C++",
+    "BuildSystem":  "CMake + Visual Studio 2022 + MSVC",
+    "InferenceEngine":  "ONNX Runtime 1.23.2",
+    "Model":  "best.onnx",
+    "InputSize":  800,
+    "Classes":  10,
+    "NMS":  {
+                "Conf":  0.25,
+                "SmallConf":  0.05,
+                "SmallArea":  1024,
+                "IoU":  0.45,
+                "MaxDet":  300,
+                "ClassAware":  true
+            },
+    "SingleImage":  {
+                        "Detections":  162,
+                        "ResultImage":  "outputs/windows_cpp_final.jpg",
+                        "Log":  "logs/windows_cpp_single_image.log"
+                    },
+    "Benchmark":  {
+                      "Rounds":  200,
+                      "MeanMs":  83.009,
+                      "P50Ms":  80.206,
+                      "P95Ms":  101.994,
+                      "FPS":  12,
+                      "ExitCode":  0,
+                      "Log":  "logs/windows_cpp_benchmark_200.log"
+                  },
+    "Status":  "PASS"
+}

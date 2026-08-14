@@ -1,0 +1,4 @@
+﻿ONNXRUNTIME_ROOT_DIR:UNINITIALIZED=D:\tools\onnxruntime-win-x64-1.23.2
+OpenCV_DIR:PATH=D:/tools/vcpkg/installed/x64-windows/share/opencv4
+CMAKE_GENERATOR:INTERNAL=Visual Studio 17 2022
+CMAKE_GENERATOR_PLATFORM:INTERNAL=x64

@@ -1,0 +1,12 @@
+﻿{
+    "CMake":  "cmake version 4.4.2",
+    "CMakePath":  "C:\\Program Files\\CMake\\bin\\cmake.exe",
+    "Git":  "git version 2.55.0.windows.3",
+    "GitPath":  "D:\\soft_ware\\Git\\cmd\\git.exe",
+    "VisualStudio":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools",
+    "MSVCCompiler":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+    "PackageRoot":  "D:\\yxp\\Rhino_bird\\YOLO-Master_Windows_Acceptance_20260813",
+    "ModelExists":  true,
+    "ImageExists":  true,
+    "CMakeFileExists":  true
+}

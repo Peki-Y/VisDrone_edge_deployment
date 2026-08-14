@@ -1,0 +1,32 @@
+{
+  "dataset": "VisDrone2019-DET val",
+  "images": 548,
+  "imgsz": 800,
+  "num_classes": 10,
+  "pytorch_mode": "sparse",
+  "models": {
+    "pytorch": "best.pt",
+    "onnx": "best_onnxsim.onnx",
+    "mnn": "best.mnn"
+  },
+  "nms": {
+    "conf": 0.25,
+    "small_conf": 0.05,
+    "small_area": 1024,
+    "iou": 0.45,
+    "max_det": 300
+  },
+  "conf_source": "explicit --conf 0.25 command-line argument",
+  "execution": {
+    "pytorch": "CUDA cuda:0",
+    "onnx": "CPUExecutionProvider",
+    "mnn": "CPU"
+  },
+  "acceptance_target": {
+    "metric": "absolute delta mAP50-95 vs PyTorch",
+    "maximum_map_units": 0.005,
+    "maximum_percentage_points": 0.5
+  },
+  "metrics_file": "summary.json",
+  "latency_note": "Consistency-run latency is not a controlled cross-backend benchmark because PyTorch used CUDA while ONNX and MNN used CPU."
+}

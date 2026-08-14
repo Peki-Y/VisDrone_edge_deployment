@@ -1,0 +1,11 @@
+# Install the upstream Tencent/YOLO-Master project first.
+# PyTorch should be installed separately for the target CUDA/CPU platform.
+numpy
+opencv-python
+Pillow
+onnx
+onnxruntime
+onnxsim
+onnxslim
+MNN
+

@@ -1,0 +1,5 @@
+shape_original: (1, 14, 13125)
+shape_simplified: (1, 14, 13125)
+max_abs_diff: 0.0
+mean_abs_diff: 0.0
+allclose_atol1e-4_rtol1e-4: True

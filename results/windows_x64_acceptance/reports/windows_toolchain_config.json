@@ -1,0 +1,16 @@
+﻿{
+    "CMake":  "cmake version 4.4.2",
+    "CMakePath":  "C:\\Program Files\\CMake\\bin\\cmake.exe",
+    "Git":  "git version 2.55.0.windows.3",
+    "GitPath":  "D:\\soft_ware\\Git\\cmd\\git.exe",
+    "VisualStudio":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools",
+    "MSVCCompiler":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+    "MSVCFileVersion":  "19.44.35228.0",
+    "Vcpkg":  "vcpkg package management program version 2026-07-27-98d7cb0cf1f4686a3e43aa5672b6230c1d56bce8",
+    "OpenCVPackage":  "opencv4:x64-windows                               4.12.0#9            Open Source Computer Vision Library",
+    "ONNXRuntimeRoot":  "D:\\tools\\onnxruntime-win-x64-1.23.2",
+    "ONNXRuntimeDLLVersion":  "1.23.20251021.3.a83fc4d",
+    "CMakeGenerator":  "Visual Studio 17 2022",
+    "CMakePlatform":  "x64",
+    "BuildConfiguration":  "Release"
+}

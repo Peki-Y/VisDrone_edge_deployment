@@ -1,0 +1,17 @@
+[eval] 548 val images, imgsz=800, device=cuda:0
+[eval] collected GT for 548 images
+[eval] running pytorch: <USER_HOME>/yxp/Rhino_bird/YOLO-Master/runs/finetune/visdrone_official_120ep/EsMoE-N_official_120ep/weights/best.pt
+   pytorch: mAP50=0.3095 mAP50-95=0.1891 latency=20.37ms fps=49.1
+[eval] running onnx: <USER_HOME>/yxp/Rhino_bird/YOLO-Master/runs/finetune/visdrone_official_120ep/EsMoE-N_official_120ep/weights/best_onnxsim.onnx
+<USER_HOME>/miniconda3/envs/yolo_master/lib/python3.11/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:153: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+   onnx: mAP50=0.3094 mAP50-95=0.1891 latency=74.39ms fps=13.4
+[eval] running mnn: <USER_HOME>/yxp/Rhino_bird/YOLO-Master/runs/finetune/visdrone_official_120ep/EsMoE-N_official_120ep/weights/best.mnn
+CPU Group: [ 20  21  13  23  1  15  3  17  5  19  7  10  11  9  12  22  0  14  2  16  4  18  6  8 ], 800000 - 3900000
+The device supports: i8sdot:0, fp16:0, i8mm: 0, sve2: 0, sme2: 0
+   mnn: mAP50=0.3095 mAP50-95=0.1891 latency=130.80ms fps=7.6
+[delta] onnx     ΔmAP50-95=+0.003%  [OK]
+[delta] mnn      ΔmAP50-95=+0.003%  [OK]
+
+[eval] summary -> results/consistency/summary.json
+[eval] full metrics -> results/consistency/full_metrics.json
