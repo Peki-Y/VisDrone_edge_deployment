@@ -39,12 +39,33 @@
 
 ## 已测试配置
 
-本项目在 Ubuntu 22.04.5 LTS、Python 3.11 和 NVIDIA RTX 3080 10 GB
-环境下完成训练。EsMoE-N 在 VisDrone2019-DET 数据集上训练 120 轮，
-输入尺寸为 800 × 800，批大小为 2；数据集包含 6,471 张训练图像、
-548 张验证图像和 10 个类别。模型以 ONNX opset 17 导出，并使用
-ONNX 1.22.0 和 onnxsim 0.7.1 完成验证。Windows x64 C++ 部署使用
-Visual Studio 2022、MSVC 和 ONNX Runtime 1.23.2 进行测试。
+### 软件配置
+
+| 环节 | 已测试配置 |
+|---|---:|
+| 训练与PyTorch验证 | Ubuntu 22.04.5 LTS + Python 3.11 + PyTorch 2.12.1+cu132 |
+| 模型导出与简化 | ONNX 1.22.0 + ONNX opset 17 + onnxsim 0.7.1 |
+| Windows C++部署 | Visual Studio 2022 + MSVC + CMake + ONNX Runtime 1.23.2 |
+
+### 硬件与训练配置
+
+| 项目 | 已测试配置 |
+|---|---:|
+| GPU | NVIDIA GeForce RTX 3080 10 GB |
+| 模型 | EsMoE-N |
+| 训练轮数 | 120 |
+| 输入尺寸 | 800 × 800 |
+| 批大小 | 2 |
+| DataLoader workers | 4 |
+
+### 数据集内容
+
+| 数据划分 | 图像数量 | 本项目中的用途 |
+|---|---:|---|
+| 训练集 | 6,471 | EsMoE-N 微调 |
+| 验证集 | 548 | 训练验证、NMS 扫描和跨后端一致性评估 |
+| 测试集 | 1,610 | 部署推理示例 |
+| 合计 | 8,629 | VisDrone2019-DET，共 10 个目标类别 |
 
 ## 安装
 
@@ -101,9 +122,21 @@ python scripts/train_visdrone.py \
 
 训练输出会写入 `runs/train/` 目录。
 
-作为复现参考，本次训练记录的最佳 mAP50-95 为 **0.23947**，对应
-mAP50 0.40238、精确率 0.53137、召回率 0.40782。完整训练曲线和
-逐轮指标见 `results/training/results.csv`。
+### 训练数据与主要结果
+
+本次微调使用 6,471 张训练图像，并在 548 张验证图像上逐轮评估。
+训练共执行 120 轮，输入尺寸为 800 × 800，批大小为 2。主要训练结果
+如下：
+
+| 指标 | 最佳记录 |
+|---|---:|
+| mAP50-95 | **0.23947** |
+| mAP50 | 0.40238 |
+| 精确率（Precision） | 0.53137 |
+| 召回率（Recall） | 0.40782 |
+
+`results/training/results.csv` 保存了全部 120 轮的训练损失、验证指标和
+逐轮数据，可用于复现训练曲线并检查收敛过程。
 
 ## EsMoE 导出一致性
 
@@ -215,11 +248,16 @@ python python/eval_consistency.py \
 
 最终结果：
 
-| 后端 | mAP50 | mAP50-95 | 相对 PyTorch 的 ΔmAP50-95 | 结果 |
-|---|---:|---:|---:|---|
-| PyTorch | 0.3095 | 0.189084 | 0 | 通过（PASS） |
-| ONNX | 0.3094 | 0.189113 | +0.002909 个百分点 | 通过（PASS） |
-| MNN | 0.3095 | 0.189112 | +0.002802 个百分点 | 通过（PASS） |
+| 后端 | mAP50 | mAP50-95 | 相对 PyTorch 的 ΔmAP50-95 |
+|---|---:|---:|---:|
+| PyTorch | 0.3095 | 0.189084 | 0 |
+| ONNX | 0.3094 | 0.189113 | +0.002909 个百分点 |
+| MNN | 0.3095 | 0.189112 | +0.002802 个百分点 |
+
+以 PyTorch 为基线，ONNX 和 MNN 的 mAP50-95 分别仅变化
++0.002909 和 +0.002802 个百分点，均远低于 0.5 个百分点的验收阈值。
+因此，三个后端在全部 548 张验证图像上的检测精度保持一致，模型导出
+未造成可观察的精度损失。
 
 验收目标为：
 
@@ -249,6 +287,17 @@ ONNX 和 MNN 均使用 4 个 CPU 线程进行测试，其中包含 20 次预热�
 | MNN | 推理 | 130.445 | 130.427 | 131.647 | 7.666 |
 | MNN | 推理 + NMS | 134.119 | 134.105 | 135.227 | 7.456 |
 
+由结果可知，在相同的 4 线程和计时口径下，ONNX 纯推理的平均延迟为 76.070 ms，
+比 MNN 的 130.445 ms 低约 41.7%，吞吐量约为 MNN 的 1.71 倍。计入
+NMS 后，ONNX 和 MNN 的平均延迟分别为 80.160 ms 和 134.119 ms，
+ONNX 的吞吐量仍约为 MNN 的 1.67 倍。NMS 为两个后端分别增加约
+4.09 ms 和 3.67 ms，
+因此，可得到两个结论：
+1、ONNX Runtime的推理速度和尾部延迟均明显优于MNN。
+2、ONNX和MNN二者的性能差距主要来自推理后端本身，而不是NMS。
+上述结论仅适用于本次受控 CPU 环境、4 线程和 800 × 800 输入设置。
+
+
 来源：`results/benchmark/benchmark_onnx_mnn_cpu_4threads.json`。
 
 ## C++ ONNX Runtime 部署
@@ -272,7 +321,7 @@ cmake --build build -j
 ```
 
 Linux x86_64 的 CMake 编译和单图推理均已通过。保留的结果图像为
-`results/final_nms_validation/cpp_final.jpg`。
+![Linux x86_64 C++ ONNX Runtime 单图推理结果](results/final_nms_validation/cpp_final.jpg)
 
 ### Windows x64
 
@@ -329,4 +378,3 @@ Windows 验收结果：
 ## 许可证
 
 本仓库遵循上游 YOLO-Master 的许可证。请参阅 `LICENSE`。
-
